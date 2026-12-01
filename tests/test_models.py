@@ -35,7 +35,7 @@ class KnockerTest(BaseKnocker):
             with override(language):
                 for post in posts:
                     knock_create = post.as_knock("post_save", True)
-                    self.assertEqual(knock_create["title"], "new {}".format(post._meta.verbose_name))
+                    self.assertEqual(knock_create["title"], f"new {post._meta.verbose_name}")
                     self.assertEqual(knock_create["message"], post.title)
                     self.assertEqual(knock_create["language"], language)
 
@@ -66,7 +66,7 @@ class KnockerTest(BaseKnocker):
                         knock_create = post.as_knock("post_save", True)
                         self.assertEqual(
                             knock_create["title"],
-                            "new {}".format(post._meta.verbose_name),
+                            f"new {post._meta.verbose_name}",
                         )
                         self.assertEqual(knock_create["message"], post.title)
                         self.assertEqual(knock_create["language"], language)
@@ -75,7 +75,7 @@ class KnockerTest(BaseKnocker):
                         knock_create = post.as_knock("post_save", False)
                         self.assertEqual(
                             knock_create["title"],
-                            "new {}".format(post._meta.verbose_name),
+                            f"new {post._meta.verbose_name}",
                         )
                         self.assertEqual(knock_create["message"], post.title)
                         self.assertEqual(knock_create["language"], language)

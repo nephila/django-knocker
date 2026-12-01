@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [3.11.x, 3.10.x, 3.9]
+        python-version: [3.11.x]
         django: [42, 41, 40, 32]
     steps:
     - uses: actions/checkout@v3

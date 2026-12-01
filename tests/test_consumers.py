@@ -45,7 +45,7 @@ async def test_consumer_notification():
     post = await get_post("first post")
     data = await communicator.receive_json_from()
     notification = json.loads(data)
-    assert notification["title"] == "new {}".format(post._meta.verbose_name)
+    assert notification["title"] == f"new {post._meta.verbose_name}"
     assert notification["message"] == post.title
     assert notification["url"] == post.get_absolute_url()
 

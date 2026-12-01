@@ -33,12 +33,12 @@ class KnockerModel:
         post_save.connect(
             notify_items_post_save,
             sender=cls,
-            dispatch_uid="knocker_post_save_{}".format(cls.__name__),
+            dispatch_uid=f"knocker_post_save_{cls.__name__}",
         )
         pre_delete.connect(
             notify_items_pre_delete,
             sender=cls,
-            dispatch_uid="knocker_pre_delete_{}".format(cls.__name__),
+            dispatch_uid=f"knocker_pre_delete_{cls.__name__}",
         )
 
     @classmethod
@@ -49,12 +49,12 @@ class KnockerModel:
         post_save.disconnect(
             notify_items_post_save,
             sender=cls,
-            dispatch_uid="knocker_post_save_{}".format(cls.__name__),
+            dispatch_uid=f"knocker_post_save_{cls.__name__}",
         )
         pre_delete.disconnect(
             notify_items_pre_delete,
             sender=cls,
-            dispatch_uid="knocker_pre_delete_{}".format(cls.__name__),
+            dispatch_uid=f"knocker_pre_delete_{cls.__name__}",
         )
 
     def get_knocker_icon(self):
@@ -73,8 +73,8 @@ class KnockerModel:
         """
         signal_type = self._get_signal_type()
         titles = {
-            "post_save": force_str(_("new {}".format(self._meta.verbose_name))),
-            "post_delete": force_str(_("deleted {}".format(self._meta.verbose_name))),
+            "post_save": force_str(_(f"new {self._meta.verbose_name}")),
+            "post_delete": force_str(_(f"deleted {self._meta.verbose_name}")),
         }
         return titles[signal_type]
 
